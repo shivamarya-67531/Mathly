@@ -175,7 +175,7 @@ Follow these steps to run Mathly on your local machine.
 ### 1. Clone the Repository
 
 ```bash
-git clone 
+git clone https://github.com/shivamarya-67531/Mathly/tree/main
 ```
 
 ### 2. Navigate to the Project Directory
@@ -202,10 +202,10 @@ Here are some screenshots showcasing the Mathly interface.
 ![Mathly Homepage](screenshots/homepage.png)
 
 ### Game Interface
-![Mathly Game Interface](screenshots/game-interface.png)
+![Mathly Game Interface](screenshots/game_interface.png)
 
 ### Results Dashboard
-![Mathly Results Dashboard](screenshots/results.png)
+![Mathly Results Dashboard](screenshots/results_dashboard.png)
 
 ---
 
