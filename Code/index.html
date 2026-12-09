@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8fafc">
+  <meta name="description" content="Train your brain, one equation at a time. Play Mathly's customizable math challenges.">
+  <title>Mathly — Train Your Brain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page-symbols" aria-hidden="true">
+    <span class="symbol symbol-one">+</span><span class="symbol symbol-two">÷</span>
+    <span class="symbol symbol-three">×</span><span class="symbol symbol-four">−</span>
+    <span class="symbol symbol-five">=</span><span class="symbol symbol-six">+</span>
+  </div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Mathly home">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+      <span>mathly<span class="brand-period">.</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a class="nav-link active" href="#home">Home</a>
+      <a class="nav-link" href="#play">Play game</a>
+      <a class="nav-link" href="#leaderboard">Leaderboard</a>
+      <a class="nav-link" href="#about">About</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false">
+      <span id="themeIcon" aria-hidden="true">☾</span>
+    </button>
+    <a class="header-cta" href="#play">Let’s play <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> A little practice goes a long way</div>
+        <h1>Make your mind<br>your <span class="highlight-word">superpower.</span></h1>
+        <p class="hero-description">Quick-fire math that feels more like play. Build your speed, sharpen your focus, and celebrate every little win.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#play">Start playing <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="#how-to-play">How it works <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-social-proof">
+          <div class="avatar-stack" aria-hidden="true"><span>J</span><span>M</span><span>A</span><span>+</span></div>
+          <p><strong>A brighter brain starts here.</strong><br><span>One question at a time.</span></p>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="A playful illustration of an arithmetic equation">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <span class="float-symbol float-plus">+</span><span class="float-symbol float-divide">÷</span>
+        <span class="float-symbol float-equals">=</span><span class="float-symbol float-times">×</span>
+        <div class="equation-card">
+          <div class="equation-topline"><span class="mini-dot"></span> YOUR DAILY BRAIN BOOST <span class="sparkle">✳</span></div>
+          <div class="equation">24 <span>+</span> 18 <span>×</span> 2</div>
+          <div class="equation-answer"><span class="answer-check">✓</span><span>Did you get <strong>60?</strong></span><span class="answer-time">2.4s</span></div>
+        </div>
+        <div class="floating-note"><span class="note-icon">✦</span><span><strong>Nice work!</strong><br>You're on a roll</span></div>
+        <div class="streak-note"><span>🔥</span> 5 day streak</div>
+      </div>
+      <div class="quote-strip">
+        <span class="quote-mark">“</span>
+        <p id="dailyQuote">Small steps every day add up to big things.</p>
+        <span class="quote-caption">A little thought for today</span>
+        <span class="quote-sparkle" aria-hidden="true">✦</span>
+      </div>
+    </section>
+
+    <section class="section-wrap play-section" id="play">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR NEXT LITTLE WIN</div><h2>Make it your kind of challenge.</h2></div>
+        <p>Pick your pace, choose your numbers, and let’s get those brain muscles moving.</p>
+      </div>
+
+      <div class="play-layout">
+        <div class="config-card">
+          <div class="card-heading"><span class="step-number">01</span><div><h3>Choose your operations</h3><p>How do you want to play with numbers?</p></div></div>
+          <div class="segmented-control operation-modes" role="group" aria-label="Operation selection mode">
+            <button type="button" class="segment active" data-operation-mode="single" aria-pressed="true">Single</button>
+            <button type="button" class="segment" data-operation-mode="multiple" aria-pressed="false">Mix it up</button>
+            <button type="button" class="segment" data-operation-mode="all" aria-pressed="false">All four</button>
+          </div>
+          <div class="operation-grid" id="operationGrid" aria-label="Choose operations">
+            <button type="button" class="operation-option selected" data-operation="+" aria-pressed="true"><span class="operation-icon plus">+</span><span>Addition</span><span class="selected-check">✓</span></button>
+            <button type="button" class="operation-option" data-operation="-" aria-pressed="false"><span class="operation-icon minus">−</span><span>Subtraction</span><span class="selected-check">✓</span></button>
+            <button type="button" class="operation-option" data-operation="*" aria-pressed="false"><span class="operation-icon multiply">×</span><span>Multiply</span><span class="selected-check">✓</span></button>
+            <button type="button" class="operation-option" data-operation="/" aria-pressed="false"><span class="operation-icon divide">÷</span><span>Divide</span><span class="selected-check">✓</span></button>
+          </div>
+          <div class="config-divider"></div>
+          <div class="card-heading compact-heading"><span class="step-number">02</span><div><h3>How many numbers?</h3><p>More numbers, more to think about.</p></div></div>
+          <div class="choice-row variable-choices" role="group" aria-label="Number of variables">
+            <button type="button" class="choice-card" data-variables="2" aria-pressed="false"><strong>2</strong><span>Numbers</span><small>A + B</small></button>
+            <button type="button" class="choice-card selected" data-variables="3" aria-pressed="true"><strong>3</strong><span>Numbers</span><small>A + B + C</small></button>
+            <button type="button" class="choice-card" data-variables="4" aria-pressed="false"><strong>4</strong><span>Numbers</span><small>A + B + C + D</small></button>
+            <button type="button" class="choice-card" data-variables="5" aria-pressed="false"><strong>5</strong><span>Numbers</span><small>A + B + C + D + E</small></button>
+          </div>
+          <div class="config-divider"></div>
+          <div class="card-heading compact-heading"><span class="step-number">03</span><div><h3>Set your level</h3><p>Every level is a good place to start.</p></div></div>
+          <div class="difficulty-options" role="group" aria-label="Difficulty">
+            <button type="button" class="difficulty-option selected" data-difficulty="basic" aria-pressed="true"><span class="difficulty-dot basic-dot"></span><span><strong>Basic</strong><small>Numbers up to 20</small></span><span class="radio-indicator"></span></button>
+            <button type="button" class="difficulty-option" data-difficulty="medium" aria-pressed="false"><span class="difficulty-dot medium-dot"></span><span><strong>Medium</strong><small>Numbers up to 50</small></span><span class="radio-indicator"></span></button>
+            <button type="button" class="difficulty-option" data-difficulty="hard" aria-pressed="false"><span class="difficulty-dot hard-dot"></span><span><strong>Hard</strong><small>Numbers up to 100 · BODMAS</small></span><span class="radio-indicator"></span></button>
+          </div>
+          <div class="config-divider"></div>
+          <div class="card-heading compact-heading"><span class="step-number">04</span><div><h3>Pick your game mode</h3><p>Go at your own pace or race the clock.</p></div></div>
+          <div class="mode-grid">
+            <button type="button" class="game-mode-card selected" data-game-mode="practice" aria-pressed="true"><span class="mode-icon">∞</span><span><strong>Practice</strong><small>Take your time</small></span><span class="radio-indicator"></span></button>
+            <button type="button" class="game-mode-card" data-game-mode="timed" aria-pressed="false"><span class="mode-icon">◷</span><span><strong>Beat the clock</strong><small>Timed challenge</small></span><span class="radio-indicator"></span></button>
+            <button type="button" class="game-mode-card" data-game-mode="questions" aria-pressed="false"><span class="mode-icon">☷</span><span><strong>Question set</strong><small>Set your finish line</small></span><span class="radio-indicator"></span></button>
+          </div>
+          <div class="mode-detail" id="modeDetail" hidden>
+            <label for="modeLength" id="modeLengthLabel">Choose a time</label>
+            <select id="modeLength" aria-label="Challenge length"></select>
+          </div>
+          <button type="button" class="button button-primary start-game-button" id="startGame">Let’s play <span aria-hidden="true">→</span></button>
+          <p class="config-hint"><span aria-hidden="true">✦</span> No pressure. Just progress.</p>
+        </div>
+
+        <aside class="side-column">
+          <div class="daily-card">
+            <div class="daily-card-top"><span class="daily-icon">✧</span><span class="daily-label">TODAY’S SPECIAL</span><span class="daily-badge">DAILY</span></div>
+            <h3>A tiny challenge.<br>A big brain boost.</h3>
+            <p>Try today’s 10-question mix of all four operations. Can you get them all?</p>
+            <div class="daily-stats"><span>✦ All operations</span><span>◷ About 2 min</span></div>
+            <button type="button" class="button button-white" id="dailyChallenge">Take today’s challenge <span aria-hidden="true">→</span></button>
+            <div class="daily-doodle" aria-hidden="true">+ <span>÷</span> ×</div>
+          </div>
+          <div class="personal-best-card">
+            <div class="best-card-head"><span class="best-icon">♕</span><span>YOUR PERSONAL BEST</span></div>
+            <div class="best-score" id="bestScore">—<small> pts</small></div>
+            <p id="bestMeta">Your next best could be your first.</p>
+            <div class="best-progress-track"><span id="bestProgress"></span></div>
+            <div class="best-footer"><span>Keep going, you’ve got this!</span><span>✦</span></div>
+          </div>
+          <div class="sound-card"><span class="sound-icon">♫</span><span><strong>Little sound effects</strong><small>A cheerful nudge when you answer</small></span><button type="button" class="sound-toggle" id="soundToggle" aria-pressed="true" aria-label="Mute sound effects"><span></span></button></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="game-section section-wrap" id="game" hidden aria-live="polite">
+      <div class="game-shell">
+        <div class="game-header">
+          <button type="button" class="back-link" id="backToSetup"><span aria-hidden="true">←</span> Setup</button>
+          <div class="game-session-title"><span class="session-dot"></span><span id="sessionLabel">Practice · Basic</span></div>
+          <button type="button" class="icon-button" id="restartGame" aria-label="Restart game" title="Restart game">↻</button>
+        </div>
+        <div class="game-metrics">
+          <div class="metric-item"><span>Score</span><strong id="scoreValue">0</strong></div>
+          <div class="metric-item"><span>Correct</span><strong id="correctValue">0</strong></div>
+          <div class="metric-item"><span>Incorrect</span><strong id="incorrectValue">0</strong></div>
+          <div class="metric-item"><span>Accuracy</span><strong id="accuracyValue">—</strong></div>
+          <div class="metric-item timer-metric"><span id="timerLabel">Time</span><strong id="timerValue">0:00</strong></div>
+        </div>
+        <div class="progress-area" id="progressArea" hidden><div class="progress-copy"><span id="progressLabel">Question 1 of 10</span><span id="progressPercent">0%</span></div><div class="progress-track"><span id="progressBar"></span></div></div>
+        <div class="question-panel" id="questionPanel">
+          <div class="question-meta"><span id="questionNumber">QUESTION 1</span><span class="streak-pill" id="streakPill" hidden>🔥 <span id="streakValue">0</span> streak</span></div>
+          <div class="question-expression" id="questionExpression" aria-live="polite">—</div>
+          <form id="answerForm" novalidate>
+            <label for="answerInput" class="answer-label">Your answer</label>
+            <div class="answer-controls"><input id="answerInput" name="answer" type="number" step="1" inputmode="numeric" autocomplete="off" placeholder="Type your answer…" required><button class="button button-primary" id="submitAnswer" type="submit">Check answer <span aria-hidden="true">→</span></button></div>
+          </form>
+          <div class="feedback-message" id="feedbackMessage" role="status" aria-live="polite"></div>
+          <button type="button" class="button button-secondary next-button" id="nextQuestion" hidden>Next question <span aria-hidden="true">→</span></button>
+          <div class="keyboard-hint"><kbd>enter</kbd> to check your answer <span>·</span> <span id="questionHelp">Take your time</span></div>
+        </div>
+        <div class="results-panel" id="resultsPanel" hidden>
+          <div class="results-confetti" aria-hidden="true">✦　✧　✦</div>
+          <span class="results-kicker">THAT’S A WRAP</span>
+          <h2 id="resultsTitle">Look at you go!</h2>
+          <p id="resultsMessage">Every question was a step forward.</p>
+          <div class="results-score" id="resultsScore">0 <span>points</span></div>
+          <div class="results-grid">
+            <div><span>Questions</span><strong id="resultQuestions">0</strong></div>
+            <div><span>Correct</span><strong id="resultCorrect">0</strong></div>
+            <div><span>Incorrect</span><strong id="resultIncorrect">0</strong></div>
+            <div><span>Accuracy</span><strong id="resultAccuracy">0%</strong></div>
+            <div><span>Avg. response</span><strong id="resultAverage">0s</strong></div>
+            <div><span>Total time</span><strong id="resultTime">0:00</strong></div>
+            <div><span>Best score</span><strong id="resultBest">0</strong></div>
+          </div>
+          <div class="results-actions"><button type="button" class="button button-primary" id="playAgain">Play again <span aria-hidden="true">→</span></button><button type="button" class="button button-outline" id="changeDifficulty">Change difficulty</button><button type="button" class="text-link" id="returnHome">Return to home</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-section section-wrap" id="how-to-play">
+      <div class="section-heading centered-heading"><div class="eyebrow"><span class="eyebrow-dot"></span> SIMPLE AS 1, 2, 3</div><h2>Good things start with a little play.</h2><p>No tricky setup. Just a few choices and you’re off.</p></div>
+      <div class="steps-grid">
+        <article class="step-card"><div class="step-illustration step-illustration-blue"><span>+</span><span>×</span><span>÷</span></div><div class="step-card-number">01</div><h3>Pick your mix</h3><p>Choose your operations, number of values, and the level that feels right today.</p></article>
+        <article class="step-card"><div class="step-illustration step-illustration-purple"><span class="mini-equation">8 <b>×</b> 4 <b>−</b> 6 <b>=</b> ?</span></div><div class="step-card-number">02</div><h3>Find your flow</h3><p>Solve at your own pace, or give yourself a fun little race against the clock.</p></article>
+        <article class="step-card"><div class="step-illustration step-illustration-green"><span class="trophy">♕</span><span class="mini-spark">✦</span></div><div class="step-card-number">03</div><h3>Celebrate your wins</h3><p>See how you did, build a streak, and come back to beat your best.</p></article>
+      </div>
+    </section>
+
+    <section class="leaderboard-section section-wrap" id="leaderboard">
+      <div class="leaderboard-copy"><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR LITTLE WINS, ALL IN ONE PLACE</div><h2>Look how far<br>you’ve <span class="highlight-word">come.</span></h2><p>Your best runs are saved right here, on this device. Every score is another reason to feel proud.</p><a href="#play" class="text-link">Ready for another round? <span aria-hidden="true">→</span></a></div>
+      <div class="leaderboard-card">
+        <div class="leaderboard-card-title"><div><span class="leaderboard-crown">♕</span><span>YOUR TOP RUNS</span></div><span class="leaderboard-caption">YOUR PERSONAL LEADERBOARD</span></div>
+        <div class="leaderboard-list" id="leaderboardList"><div class="empty-leaderboard"><span>✧</span><p>Your first great run is waiting.</p><a href="#play">Play a game →</a></div></div>
+      </div>
+    </section>
+
+    <section class="about-section section-wrap" id="about">
+      <div class="about-card"><div class="about-star" aria-hidden="true">✳</div><div><div class="eyebrow"><span class="eyebrow-dot"></span> A NOTE FROM MATHLY</div><h2>Confidence is built<br>one question at a time.</h2><p>Mathly makes everyday math practice feel lighter, friendlier, and a little more fun. There’s no wrong place to begin, and no finish line—just the joy of getting a little better every time you show up.</p><a class="button button-outline" href="#play">Find your starting point <span aria-hidden="true">→</span></a></div><div class="about-equation" aria-hidden="true">small<br><span>+</span><br>steps<br><span>=</span><br><strong>big things</strong></div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-wrap"><a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>mathly<span class="brand-period">.</span></span></a><p>Train your brain, one equation at a time.</p><span class="footer-note">Made for curious minds <span>✦</span></span></footer>
+</body>
+</html>
